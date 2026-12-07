@@ -9,7 +9,9 @@ declared scope. 97 tests pass (`.venv/bin/python -m pytest -q`).
 - **Test runs:** three published prediction-model reviews scored end to end
   (see `DECISIONS.md`): 66%, 45% and 44% of applicable items fully reported.
   Renders are kept outside the repository (third-party articles).
-- **Not validated** against independent human coding; the narrative-synthesis
-  path has not yet met a real paper.
+- **Benchmark:** agrees with completed checklists by TRIPOD-SRMA authors on two
+  reviews: 94% of items (lenient; 66% strict), stricter where it differs.
+- **Not yet validated** on a multi-paper human-coded corpus; the
+  narrative-synthesis path has not yet met a real paper.
 - **Release:** planned as part of the TRIPOD bundle (TRIPOD+AI, TRIPOD-LLM,
   TRIPOD-SRMA), "12 Days of Black Swan", December 2026.

@@ -13,7 +13,10 @@ It does **not** judge whether the review was well done.
 > **Preview.** This server shares its architecture with
 > [tripod-ai-mcp](https://github.com/Black-Swan-Causal-Labs/tripod-ai-mcp),
 > which has been validated against independent human coding. TRIPOD-SRMA has
-> not been yet. Treat its output as a structured first pass, not a measurement.
+> been benchmarked against the completed checklists that TRIPOD-SRMA authors
+> published for two of their own reviews: it agrees on 94% of items and is
+> stricter where it differs (`docs/DECISIONS.md`). Treat its output as a
+> structured first pass, not a measurement.
 
 ## How it works
 

@@ -7,6 +7,36 @@ Skills over MCP) is shared with
 their logs hold the engine's history. This log covers what is specific to
 TRIPOD-SRMA.
 
+## 2026-12-07 · Benchmark: completed checklists by TRIPOD-SRMA authors
+
+Two open-access prediction-model reviews co-authored by TRIPOD-SRMA authors
+publish their own completed TRIPOD-SRMA checklist. We scored both blind
+(fan-out, claude-sonnet-5-5), with every author-completed reporting checklist
+(TRIPOD-SRMA, PRISMA) removed from the ingested supplement, and compared item by
+item. A located item counts as reported; "Not performed" for 13 is matched by
+either an explicit not-done statement or nothing reported; 19 "Not performed" is
+not applicable.
+
+| Review | Lenient | Strict |
+|---|---|---|
+| Barreñada, Ledger, Dhiman, Collins et al., *BMJ Med* 2024 (PMC10875560) - ADNEX validation MA | 31/33 (94%) | 23/33 (70%) |
+| Gomes, Geels, Debray et al., *BMJ* 2025 (PMC12492976) - cancer-therapy cardiac dysfunction models | 32/34 (94%) | 21/34 (62%) |
+| **Combined** | **63/67 (94%)** | 44/67 (66%) |
+
+(ADNEX's abstract row gives no location, so it is not compared.) All four
+lenient disagreements are stricter calls here, never more lenient: 23b in both
+papers (a protocol is mentioned but no location is given; a PROSPERO number
+counts for 23a, not 23b) - since two expert teams credited it, 23b is a
+candidate to relax; 19 (GRADE used, no per-model certainty rating in the text);
+26 (a generic "supporting data in the supplementary file" names none of the
+five material types).
+
+Orchestration lesson: on the 180k-character BMJ review, two scorer subagents
+stopped reading before the appended supplement and scored four items
+not_reported that the supplement reports. Caught from their notes and re-run
+with a line map of the supplementary tables; the figures above are from the
+re-run. The fan-out skill should hand scorers that map for long manuscripts.
+
 ## 2026-12-07 · First test runs on three published prediction-model reviews
 
 Scored end to end with the fan-out skill (claude-sonnet-5-5, pinned) through
