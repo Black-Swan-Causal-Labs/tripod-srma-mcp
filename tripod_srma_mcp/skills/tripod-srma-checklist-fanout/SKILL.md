@@ -87,6 +87,16 @@ Give each subagent, as plain context: the whole `system` block, the
 `user_content` manuscript, and its assigned leaf ids with a firm instruction to
 **score ONLY these ids**.
 
+**Long manuscripts — give scorers a map.** When `user_content` is long (roughly
+over 60,000 characters) or carries supplements, list where each section and
+each supplementary table or file starts (line numbers from a quick search of the
+`<<SECTION ...>>` markers and "Supplementary Table/Figure N" headings), give that
+map to every scorer, and tell them to **read the whole manuscript to the end in
+chunks**. Supplements are appended after the main text; a scorer that stops early
+will score supplement-reported content `not_reported`. (Observed in testing: two
+scorers on a 180,000-character review stopped before the supplement and missed
+four items the supplement reported.)
+
 Each subagent returns a JSON array, one object per assigned leaf:
 
     {"id": "<exact leaf id, e.g. 7a — NOT 'Leaf 7a'>",
@@ -131,12 +141,17 @@ Tell them, in these words:
 ## Step 5 — Merge with integrity checks (you) — DO NOT SKIP
 
 1. **Normalize ids.** Strip any `"Leaf "` prefix and stray whitespace.
-2. **Check full coverage** against `leaf_ids` — no missing, no duplicates, no
+2. **Verify "not in the text" claims.** If a scorer's rationale or notes say a
+   table, figure or supplement "was not ingested", "is not in the text" or "is only
+   referenced", search `user_content` for it before submitting. If it is there,
+   re-dispatch that batch with a pointer to where it starts. (Figures are images
+   and genuinely absent; tables usually are not.)
+3. **Check full coverage** against `leaf_ids` — no missing, no duplicates, no
    extras. Re-dispatch a subagent for any dropped leaf.
-3. **Check every element grid is complete** before submitting. This is the most
+4. **Check every element grid is complete** before submitting. This is the most
    likely failure: a subagent that returns a verdict but an abbreviated grid.
    Cheaper to catch here than to have `submit` reject the whole array.
-4. **Order** the merged objects to match `leaf_ids`.
+5. **Order** the merged objects to match `leaf_ids`.
 
 ## Step 6 — Submit (you, one MCP call)
 
