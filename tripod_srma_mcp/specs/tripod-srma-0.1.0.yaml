@@ -1,0 +1,2350 @@
+# TRIPOD-SRMA checklist - operationalized specification, v0.1.0 (PREVIEW)
+#
+# Source guideline (attribution):
+#   Snell KIE, Levis B, Damen JAA, Dhiman P, Debray TPA, Hooft L, Reitsma JB,
+#   Moons KGM, Collins GS, Riley RD. Transparent reporting of multivariable
+#   prediction models for individual prognosis or diagnosis: checklist for
+#   systematic reviews and meta-analyses (TRIPOD-SRMA). BMJ 2023;381:e073538.
+#   doi:10.1136/bmj-2022-073538. Open access (PMC10155050).
+#
+# HOW THIS FILE WAS BUILT. TRIPOD-SRMA publishes a checklist (Table 1: 26 items,
+# 33 components besides the abstract; Table 2: 12 abstract items) but no
+# item-level adherence tool. Each leaf's required elements are our own
+# decomposition of the checklist wording. Where an item descends from a
+# TRIPOD+AI item (title, objectives, registration, protocol, funding,
+# competing interests, availability, limitations ...), the elements are
+# ADAPTED from the validated tripod-ai-0.2.1 spec, named in
+# `tripod_ai_analogue`; elsewhere they are `checklist_only`. Element text is
+# re-expressed in our own words and is not a substitute for the checklist.
+#
+# STATUS: PREVIEW. Not yet validated against independent human coding.
+#
+# NO DECLARED SCOPE. Every leaf applies to every systematic review of prediction
+# model studies. Meta-analysis-specific requirements are conditional elements;
+# the results of optional analyses (18b, 18c, 19) are conditional leaves.
+
+spec_version: tripod-srma-0.1.0
+guideline_scope: 'Systematic reviews and/or meta-analyses of studies that develop or validate
+  multivariable diagnostic or prognostic prediction models, including reviews of AI and machine
+  learning models. Out of encoded scope: primary prediction model studies (use TRIPOD+AI),
+  studies of large language models (use TRIPOD-LLM), and reviews of prognostic factors or
+  interventions.
+
+  '
+e_e_status: none_published
+verdict_vocabulary:
+- reported
+- partial
+- not_reported
+- not_applicable
+verdict_rule: 'Determine the leaf''s required element set: all `core` elements, plus each
+  `conditional` element whose `trigger` holds for this manuscript. A conditional element
+  whose trigger does not hold drops out of the set and neither helps nor hurts. Then:
+  `reported` if every element in the set is addressed with enough detail that a reader
+  could act on it; `partial` if at least one but not all are; `not_reported` if none are.
+  Same rule as tripod-ai-mcp.
+
+  '
+evidence_policy: 'A verdict of `reported` or `partial` must carry at least one verbatim
+  evidence quote resolvable to a span in the source document. `not_reported` and `not_applicable`
+  carry no evidence spans; `not_applicable` must state the applicability condition invoked.
+  Leaves whose `section` is `abstract` (2.1-2.12) must resolve their evidence INSIDE the abstract.
+  META-ANALYSIS: elements that apply "if a meta-analysis was carried out" are triggered only
+  when performance estimates were statistically pooled across studies. OPTIONAL ANALYSES: for
+  12b, 12c and 13 an explicit statement that the analysis was not done (or not possible) satisfies
+  the methods leaf; the results leaves 18b, 18c and 19 are then not applicable.
+
+  '
+external_resource_policy: 'Several leaves (7, 23a, 23b, 26, and supplement pointers in 10a, 16
+  and 17) are satisfiable by pointing at an artifact outside the manuscript - a registration, a
+  protocol, a repository, a supplementary file. The server cannot fetch or verify those artifacts.
+  Score such a leaf on whether the pointer is SPECIFIC and RESOLVABLE (a URL, DOI, registration
+  number, a named repository, or a named supplementary file that was ingested), not on the
+  contents of what it points to. A bare promise ("available on request") is not a resolvable
+  pointer and does not satisfy the element. Every render states this limitation.
+
+  '
+items:
+- id: '1'
+  item_no: 1
+  label: 'Title: systematic review/meta-analysis of prediction model studies, population, outcome'
+  section: title
+  element: title_identification
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: true
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '1'
+  intent: The title on its own tells a reader screening search results that the report is a systematic
+    review and/or meta-analysis, that what it reviews are studies of diagnostic or prognostic
+    prediction models, and which target population and predicted outcome(s) define the review
+    question.
+  required_elements:
+  - id: 1.e1
+    kind: core
+    text: The title marks the report as a systematic review, a meta-analysis, or both - in those
+      words or a recognisable equivalent (e.g. "systematic literature review", "pooled analysis
+      of published estimates").
+  - id: 1.e2
+    kind: core
+    text: The title says that the studies reviewed concern diagnostic or prognostic prediction
+      models, using a term that identifies a prediction instrument (prediction model, risk model,
+      prognostic model, diagnostic model, risk score, prognostic index or equivalent) or naming
+      a specific model under review.
+  - id: 1.e3
+    kind: core
+    text: The title states the target population of the review.
+  - id: 1.e4
+    kind: core
+    text: The title states the outcome or outcomes the reviewed models predict.
+  signal_terms:
+  - systematic review
+  - meta-analysis
+  - prediction models
+  - prognostic models
+  - diagnostic models
+  - risk scores
+  - external validation
+  - critical appraisal
+  assessor_notes: 'Judge the title text only; wording found solely in the abstract earns no credit.
+    reported: all four - a review/meta-analysis label, a prediction-model term (or a named model),
+    the population and the outcome. partial: one to three, the common patterns being "prediction
+    models for X: a systematic review" with no population, or a title naming a population and
+    outcome without saying the subject is prediction models. not_reported: none of the four. "as
+    relevant to the review question" qualifies WHICH population and outcome are named, not whether:
+    a review spanning a clinical field may name that field broadly ("in patients with cancer",
+    "for cardiovascular outcomes") and that satisfies the element, but omitting the population
+    or outcome altogether does not. For a review of one named model (e.g. "the EuroSCORE II"),
+    naming the model satisfies e2 and the outcome may be carried inside a model name only if the
+    model name itself states it; otherwise e4 fails. The word "diagnostic" or "prognostic" is
+    not required verbatim when the prediction-model term makes the subject clear. A title calling
+    the work a "review" or "overview" with no systematic/meta-analytic marker fails e1.'
+- id: '2.1'
+  item_no: 2
+  label: 'Abstract: review type, prediction model studies, population, outcome'
+  section: abstract
+  element: abstract_title_identification
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '2.1'
+  intent: The abstract, read alone, lets a reader tell that the report is a systematic review
+    and/or meta-analysis of diagnostic or prognostic prediction model studies, for which target
+    population, and predicting which outcome(s).
+  required_elements:
+  - id: 2.1.e1
+    kind: core
+    text: The abstract identifies the work as a systematic review, a meta-analysis, or both.
+  - id: 2.1.e2
+    kind: core
+    text: The abstract identifies the studies reviewed as studies of diagnostic or prognostic
+      prediction models (prediction model, risk model, prognostic model, risk score or equivalent,
+      or a named model under review).
+  - id: 2.1.e3
+    kind: core
+    text: The abstract names the target population of the review.
+  - id: 2.1.e4
+    kind: core
+    text: The abstract names the outcome or outcomes predicted by the models reviewed.
+  signal_terms:
+  - systematic review
+  - meta-analysis
+  - prediction models
+  - prognostic models
+  - diagnostic models
+  - patients with
+  - risk of
+  assessor_notes: 'Judge the abstract only; do not credit the title, even though the abstract
+    checklist''s item 1 is headed "Title" - this mirrors TRIPOD+AI 2.1, which scores the abstract
+    as a self-contained reporting unit. reported: all four are recoverable from the abstract.
+    partial: one to three, commonly a population and outcome with no explicit statement that the
+    work is a systematic review (e.g. the abstract says only "we searched MEDLINE"), or a review
+    label with no outcome named. not_reported: none of the four. A broad field-defining population
+    or outcome satisfies e3/e4 where that is how the review question is framed; silence does not.'
+- id: '2.2'
+  item_no: 2
+  label: 'Abstract: objectives framed by population, models, outcome, time and setting'
+  section: abstract
+  element: abstract_objectives
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '2.3'
+  intent: The abstract states the main objective(s) of the review explicitly and frames them by
+    the target population, the index (and any comparator) models where the review is about particular
+    models, the outcome(s), the prediction horizon and intended moment of use, and the setting.
+  required_elements:
+  - id: 2.2.e1
+    kind: core
+    text: The abstract contains an explicit statement of the review's main objective(s).
+  - id: 2.2.e2
+    kind: core
+    text: The objective, or the abstract around it, states the target population.
+  - id: 2.2.e3
+    kind: conditional
+    trigger: The review is about one or more specific, pre-identified prediction models (e.g.
+      it summarises or compares the performance of named models) rather than identifying all models
+      in a field, population or outcome.
+    text: The abstract names the index model(s) whose studies or performance are reviewed.
+  - id: 2.2.e4
+    kind: conditional
+    trigger: The review compares a model's performance against one or more other models.
+    text: The abstract names the comparator model(s).
+  - id: 2.2.e5
+    kind: core
+    text: The abstract states the outcome(s) the models predict.
+  - id: 2.2.e6
+    kind: core
+    text: The abstract states the prediction horizon - the period over which the outcome is predicted
+      (e.g. 30-day, 10-year) - or, for a review of diagnostic models, makes clear that the outcome
+      is a condition present at the time of prediction.
+  - id: 2.2.e7
+    kind: core
+    text: The abstract states the intended moment of using the model - the point in time or in
+      the care pathway at which a prediction is to be made (e.g. at hospital admission, at diagnosis,
+      preoperatively).
+  - id: 2.2.e8
+    kind: core
+    text: The abstract states the setting in which the models are intended to be used (e.g. primary
+      care, emergency department, intensive care, general population).
+  signal_terms:
+  - we aimed
+  - objective
+  - to systematically review
+  - to summarise the predictive performance
+  - 10-year risk
+  - at admission
+  - primary care
+  - intensive care unit
+  assessor_notes: 'Elements e2-e8 mirror item 4 (PICOTS) and are scored on the abstract only.
+    The time component is split into horizon (e6) and moment of use (e7) because they are distinct
+    facts and moment of use is the one most often missing. reported: an explicit objective plus
+    every core PICOTS component and any triggered model element. partial: an objective plus some
+    components - the usual pattern is population and outcome present, horizon sometimes carried
+    in the outcome wording ("1-year mortality" satisfies e6), and moment of use and setting absent.
+    not_reported: no objective statement and none of the components; an abstract that only names
+    the topic in its background ("prediction models for X are numerous") has no objective. Components
+    may sit outside the aim sentence (e.g. eligibility sentence) provided they are in the abstract
+    and clearly describe the review question. e3 is not triggered for reviews that set out to
+    identify all models for a population or outcome; e4 is not triggered unless a comparison between
+    models is an aim. A review explicitly unrestricted by setting ("any healthcare setting") satisfies
+    e8; silence does not.'
+- id: '2.3'
+  item_no: 2
+  label: 'Abstract: eligibility criteria, models of interest, development vs validation'
+  section: abstract
+  element: abstract_eligibility
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '2.5'
+  intent: The abstract says which studies were eligible for the review, including any particular
+    models the review was restricted to and whether development studies, validation studies, or
+    both were eligible.
+  required_elements:
+  - id: 2.3.e1
+    kind: core
+    text: The abstract states study characteristics used as eligibility criteria (e.g. the population,
+      outcome, design or publication characteristics a study had to meet).
+  - id: 2.3.e2
+    kind: conditional
+    trigger: Eligibility was restricted to one or more particular prediction models of specific
+      interest.
+    text: The abstract names the prediction model(s) to which eligibility was restricted.
+  - id: 2.3.e3
+    kind: core
+    text: The abstract states whether model development studies, validation studies, or both were
+      eligible.
+  signal_terms:
+  - studies were included if
+  - eligible
+  - inclusion criteria
+  - development studies
+  - external validation studies
+  - developed or validated
+  - we included studies that
+  assessor_notes: 'reported: eligibility criteria are stated, the development/validation scope
+    is stated, and any model restriction is named. partial: criteria are given but the development/validation
+    scope is not (the common gap), or vice versa. not_reported: no eligibility information. A
+    phrase such as "studies developing or validating models for X" satisfies both e1 and e3. A
+    review whose aim is to evaluate a named model and which included only validations of it triggers
+    e2, and naming the model satisfies it. Restating the search (databases, dates) is not an eligibility
+    criterion.'
+- id: '2.4'
+  item_no: 2
+  label: 'Abstract: information sources and date of last search'
+  section: abstract
+  element: abstract_information_sources
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '2.4'
+  intent: The abstract names where the studies were searched for and when each source was last
+    searched.
+  required_elements:
+  - id: 2.4.e1
+    kind: core
+    text: The abstract names the information sources searched to identify studies (databases,
+      registers or other sources).
+  - id: 2.4.e2
+    kind: core
+    text: The abstract gives the date each source was last searched; one date stated as applying
+      to all sources is enough.
+  signal_terms:
+  - MEDLINE
+  - Embase
+  - PubMed
+  - Web of Science
+  - Cochrane Library
+  - searched up to
+  - from inception to
+  - last searched
+  assessor_notes: 'reported: sources are named and a last-search date is given. partial: sources
+    named with no date - the common case - or a date with only "electronic databases" unnamed.
+    not_reported: neither. "Searched from inception to March 2022" gives the end date of the search
+    and satisfies e2; a month and year are enough, a year alone is not. A publication-date range
+    for included studies ("studies published 2000-2020") is not a search date unless it is clearly
+    the date the search was run. "Electronic databases" or "multiple databases" with no names
+    fails e1.'
+- id: '2.5'
+  item_no: 2
+  label: 'Abstract: methods for risk of bias and applicability'
+  section: abstract
+  element: abstract_risk_of_bias_methods
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: The abstract says how the risk of bias of the included studies was assessed and how
+    their applicability to the review question was assessed.
+  required_elements:
+  - id: 2.5.e1
+    kind: core
+    text: The abstract states the method or tool used to assess risk of bias in the included studies
+      (e.g. PROBAST).
+  - id: 2.5.e2
+    kind: core
+    text: The abstract states that applicability of the included studies to the review question
+      was assessed, and by what method or tool.
+  signal_terms:
+  - PROBAST
+  - risk of bias
+  - applicability
+  - concerns regarding applicability
+  - CHARMS
+  - critically appraised
+  - QUADAS-2
+  assessor_notes: 'reported: both risk of bias and applicability are named as assessed, with the
+    method (one tool covering both, e.g. "risk of bias and applicability were assessed with PROBAST",
+    satisfies both elements). partial: risk of bias assessed with a named tool but applicability
+    never mentioned - the common case, including "PROBAST was used to assess risk of bias" alone
+    - or applicability mentioned with no method. not_reported: no appraisal method in the abstract.
+    "Quality was assessed with PROBAST" satisfies e1. CHARMS is a data-extraction checklist, not
+    a risk-of-bias tool: naming only CHARMS does not satisfy e1. Results such as "most studies
+    were at high risk of bias" without any method stated do not satisfy e1 unless the tool or
+    approach is named.'
+- id: '2.6'
+  item_no: 2
+  label: 'Abstract: methods for synthesising performance measures'
+  section: abstract
+  element: abstract_synthesis_methods
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '2.7'
+  intent: The abstract says how the performance of each model of interest was synthesised across
+    studies and which performance measures were synthesised.
+  required_elements:
+  - id: 2.6.e1
+    kind: core
+    text: The abstract states the method used to synthesise model performance across studies (e.g.
+      random-effects meta-analysis, bivariate meta-analysis, or narrative/descriptive summary).
+  - id: 2.6.e2
+    kind: core
+    text: The abstract names the performance measures that were synthesised (e.g. c-statistic,
+      observed:expected ratio, calibration slope, sensitivity and specificity).
+  signal_terms:
+  - random-effects meta-analysis
+  - pooled
+  - meta-analysed
+  - narrative synthesis
+  - summarised descriptively
+  - c-statistic
+  - observed to expected ratio
+  - calibration slope
+  assessor_notes: 'reported: both a synthesis approach and the measures it was applied to. partial:
+    one of the two - commonly "c-statistics were pooled" (measure named, approach implied only
+    as pooling; treat "pooled" or "meta-analysed" as satisfying e1) or "results were summarised
+    narratively" with no measure named. not_reported: neither. A review with no statistical pooling
+    still needs to say how results were summarised; silence fails e1. Performance measures named
+    only in the results part of the abstract still satisfy e2 provided they are clearly the synthesised
+    measures. Do not judge whether the synthesis method was appropriate.'
+- id: '2.7'
+  item_no: 2
+  label: 'Abstract: number of included studies and models, and their characteristics'
+  section: abstract
+  element: abstract_included_studies
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '2.9'
+  intent: The abstract gives how many studies and how many models were included and summarises
+    the relevant characteristics of those studies and models.
+  required_elements:
+  - id: 2.7.e1
+    kind: core
+    text: The abstract gives the total number of included studies.
+  - id: 2.7.e2
+    kind: core
+    text: The abstract gives the total number of included prediction models (or of model developments/validations,
+      where that is how models are counted).
+  - id: 2.7.e3
+    kind: core
+    text: The abstract summarises relevant characteristics of the included studies (e.g. design,
+      data source, countries, sample sizes, development vs validation).
+  - id: 2.7.e4
+    kind: core
+    text: The abstract summarises relevant details of the included models (e.g. modelling method,
+      common predictors, number of predictors, outcomes predicted).
+  signal_terms:
+  - studies were included
+  - models were identified
+  - external validations
+  - development studies
+  - most commonly used predictors
+  - logistic regression
+  - retrospective
+  - sample size
+  assessor_notes: 'reported: both counts and a summary of study and model characteristics. partial:
+    one to three - the common pattern is study and model counts with no characteristics, or a
+    study count only. not_reported: none. For a review of a single named model, naming that model
+    satisfies e2 (the count is one), with the number of validations counting as its evaluations.
+    A count of "articles" stands in for studies. A single descriptive phrase ("most were retrospective
+    single-centre studies") satisfies e3; "most models used logistic regression" or a list of
+    frequent predictors satisfies e4. Risk-of-bias results are not study characteristics for this
+    leaf.'
+- id: '2.8'
+  item_no: 2
+  label: 'Abstract: results of syntheses for main models'
+  section: abstract
+  element: abstract_synthesis_results
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '2.11'
+  intent: The abstract presents performance results for each of the main models of interest and,
+    where performance was meta-analysed, the summary estimate and its interval for each measure
+    together with how many study estimates contributed.
+  required_elements:
+  - id: 2.8.e1
+    kind: core
+    text: The abstract presents performance results for each of the main models of interest (summary
+      estimates, ranges, or a clear descriptive summary).
+  - id: 2.8.e2
+    kind: conditional
+    trigger: A meta-analysis (statistical pooling of performance estimates) was carried out.
+    text: For each pooled performance measure reported, the abstract gives the summary estimate
+      with its confidence or credible interval.
+  - id: 2.8.e3
+    kind: conditional
+    trigger: A meta-analysis (statistical pooling of performance estimates) was carried out.
+    text: For each pooled estimate, the abstract gives the number of study estimates (or studies)
+      that contributed to it.
+  signal_terms:
+  - summary c-statistic
+  - pooled AUC
+  - 95% CI
+  - credible interval
+  - prediction interval
+  - based on
+  - validations
+  - ranged from
+  assessor_notes: 'reported: results for each main model, and, if meta-analysis was done, every
+    pooled estimate with its interval and its number of contributing estimates. partial: some
+    but not all - most often pooled estimates with intervals but no count of contributing estimates,
+    or results for only one of several main models. not_reported: no performance results at all
+    (e.g. an abstract reporting only counts and risk of bias). Without meta-analysis, e2 and e3
+    drop out and a range ("c-statistics ranged from 0.62 to 0.88") or descriptive summary per
+    main model satisfies e1. A prediction interval does not replace the confidence/credible interval
+    for e2. "k = 12" or "12 validations" next to an estimate satisfies e3. Which models are "main"
+    follows the review''s own objectives.'
+- id: '2.9'
+  item_no: 2
+  label: 'Abstract: limitations of the evidence'
+  section: abstract
+  element: abstract_limitations_evidence
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: The abstract briefly summarises the weaknesses of the evidence the review included.
+  required_elements:
+  - id: 2.9.e1
+    kind: core
+    text: The abstract gives a brief summary of limitations of the included evidence (e.g. high
+      risk of bias, few external validations, heterogeneity, poor reporting, imprecision, low
+      certainty).
+  signal_terms:
+  - limitations
+  - high risk of bias
+  - poorly reported
+  - few external validations
+  - substantial heterogeneity
+  - low certainty
+  - lack of calibration
+  assessor_notes: 'This leaf carries a single required element, so it is BINARY: partial is unreachable
+    and must not be returned. reported: the abstract states at least one weakness of the included
+    evidence, whether under a "Limitations" heading or in the results or conclusions (e.g. "most
+    studies were at high risk of bias, limiting confidence in these estimates"). not_reported:
+    no weakness of the evidence is stated. Limitations of the review process itself (English-only
+    search, single database, single reviewer) are not limitations of the evidence and do not satisfy
+    the element. A risk-of-bias finding stated purely as a result still counts, since it describes
+    a weakness in the evidence base.'
+- id: '2.10'
+  item_no: 2
+  label: 'Abstract: interpretation and implications for research and practice'
+  section: abstract
+  element: abstract_interpretation
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '2.12'
+  intent: The abstract says what the results mean overall and what follows from them for research
+    and for practice.
+  required_elements:
+  - id: 2.10.e1
+    kind: core
+    text: The abstract gives a general interpretation of the review's results.
+  - id: 2.10.e2
+    kind: core
+    text: The abstract states an implication for future research (e.g. need for external validation,
+      model updating, better reporting, head-to-head comparisons).
+  - id: 2.10.e3
+    kind: core
+    text: The abstract states an implication for clinical practice or policy (e.g. whether a model
+      can be recommended for use, or that none is ready for use).
+  signal_terms:
+  - conclusion
+  - future research should
+  - should be externally validated
+  - cannot be recommended
+  - ready for clinical use
+  - in practice
+  - suggests
+  assessor_notes: 'reported: an interpretation plus implications for both research and practice.
+    partial: one or two of the three - commonly an interpretation and a call for further validation
+    with nothing on use in practice. not_reported: no conclusion, or a closing sentence that merely
+    restates numbers. One sentence can satisfy more than one element: "None of the models is ready
+    for clinical use; external validation in independent cohorts is needed" meets e2 and e3, and
+    also e1 if it conveys what the results amount to. Judge presence, not whether the conclusions
+    are warranted.'
+- id: '2.11'
+  item_no: 2
+  label: 'Abstract: primary source of funding'
+  section: abstract
+  element: abstract_funding
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: true
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: The abstract names the primary source of funding for the review.
+  required_elements:
+  - id: 2.11.e1
+    kind: core
+    text: The abstract names the primary funder of the review, or states that the review received
+      no funding.
+  signal_terms:
+  - funding
+  - funded by
+  - supported by
+  - grant
+  - no funding
+  - National Institute for Health Research
+  assessor_notes: 'This leaf carries a single required element, so it is BINARY: partial is unreachable
+    and must not be returned. reported: a funder is named inside the abstract, or the abstract
+    states that there was no funding. not_reported: nothing about funding in the abstract - the
+    usual case for journals without a structured funding line - including when funding is fully
+    reported in the body or declarations, which earns no credit here. "Funding: see acknowledgements"
+    with no funder named fails.'
+- id: '2.12'
+  item_no: 2
+  label: 'Abstract: register name and registration number'
+  section: abstract
+  element: abstract_registration
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: true
+  objective_prefilter: true
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '2.13'
+  intent: The abstract gives the review's registration number together with the name of the register
+    that holds the record.
+  required_elements:
+  - id: 2.12.e1
+    kind: core
+    text: The abstract reports the registration number and the name of the register it belongs
+      to.
+  signal_terms:
+  - PROSPERO
+  - CRD
+  - registration
+  - registered
+  - Open Science Framework
+  - OSF
+  - INPLASY
+  assessor_notes: 'This leaf carries a single required element, so it is BINARY: partial is unreachable
+    and must not be returned. Number and register name are bound into one requirement, so both
+    must appear in the abstract. reported: an identifier and its register (e.g. "PROSPERO CRD42021234567").
+    not_reported: nothing on registration, a claim of registration with no identifier, or an identifier
+    with no register named. A PROSPERO "CRD" number on its own identifies the register unambiguously
+    and counts as naming it. As in TRIPOD+AI 2.13 there is no not_applicable route: an unregistered
+    review scores not_reported here, and a statement in the abstract that the review was not registered
+    does not satisfy this leaf (unlike main item 23a, the abstract item asks only for the register
+    name and number).'
+- id: '3'
+  item_no: 3
+  label: Rationale for the review in the context of existing knowledge
+  section: introduction
+  element: rationale
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 3a
+  intent: The introduction explains why the review is needed and sets that reason against what
+    is already known - the existing prediction models, studies, or prior reviews in the area and
+    what remains uncertain.
+  required_elements:
+  - id: 3.e1
+    kind: core
+    text: The introduction states why this review is needed - the gap, uncertainty, or decision
+      problem it addresses.
+  - id: 3.e2
+    kind: core
+    text: The introduction describes the existing knowledge the review builds on - the prediction
+      models or model studies already available for this question, or prior reviews of them -
+      with reference to that literature.
+  signal_terms:
+  - numerous models have been developed
+  - previous systematic review
+  - existing models
+  - it is unclear which
+  - no systematic review has
+  - to date
+  - external validation
+  - uncertainty
+  assessor_notes: 'reported: a reason for the review and an account of existing knowledge it responds
+    to. partial: one of the two - most often a clinical background and the existence of many models,
+    with no explicit reason why a review is needed, or a stated purpose with no account of the
+    existing literature. not_reported: neither; an introduction consisting of disease burden alone
+    satisfies neither element. A statement that many models exist but their performance is unknown
+    or uncompared typically carries both elements. A statement that no previous review exists
+    counts as describing existing knowledge only when the introduction also refers to the primary
+    model studies. Clinical context (disease burden, care pathway) is welcome but is not itself
+    required by this item. Do not judge whether the rationale is convincing.'
+- id: '4'
+  item_no: 4
+  label: 'Objectives: population, index/comparator models, outcome, time, setting'
+  section: introduction
+  element: objectives_picots
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '4'
+  - 3b
+  intent: The review states its objective(s) explicitly and frames them by the target population,
+    the index and comparator models where the review concerns particular models, the outcome(s),
+    the prediction horizon and the intended moment of using the model, and the setting - the PICOTS
+    components of the review question.
+  required_elements:
+  - id: 4.e1
+    kind: core
+    text: The review's objective(s) are stated explicitly.
+  - id: 4.e2
+    kind: core
+    text: The target population of the review question is stated.
+  - id: 4.e3
+    kind: conditional
+    trigger: The review is about one or more specific, pre-identified prediction models (e.g.
+      it summarises or compares the performance of named models) rather than identifying all models
+      in a field, population or outcome.
+    text: The index model(s) under review are named.
+  - id: 4.e4
+    kind: conditional
+    trigger: The review compares a model's performance against one or more other models.
+    text: The comparator model(s) are named.
+  - id: 4.e5
+    kind: core
+    text: The outcome(s) to be predicted are stated.
+  - id: 4.e6
+    kind: core
+    text: The prediction horizon is stated - the period over which the outcome is predicted -
+      or, for a review of diagnostic models, it is made clear that the outcome is a condition
+      present at the time of prediction.
+  - id: 4.e7
+    kind: core
+    text: The intended moment of using the model is stated - the point in time or in the care
+      pathway at which the prediction is to be made (e.g. at diagnosis, on admission, before surgery).
+  - id: 4.e8
+    kind: core
+    text: The setting in which the models are intended to be used is stated (e.g. primary care,
+      secondary care, intensive care, general population).
+  signal_terms:
+  - the aim of this review
+  - objective
+  - PICOTS
+  - target population
+  - prediction horizon
+  - at the time of
+  - index model
+  - comparator
+  assessor_notes: '"as relevant" in the item attaches only to the index and comparator models,
+    which is why e3 and e4 are conditional; the Delphi rewording made explicit that a comparator
+    is not always relevant, and a review aiming to identify all models for a population or outcome
+    has no pre-specified index model. Population, outcome, time and setting are core. Time is
+    split into horizon (e6) and moment of use (e7). Evidence may come from the introduction''s
+    objectives paragraph or from a PICOTS statement or table framing the review question, even
+    when that table sits at the start of the methods; content in the abstract alone does not count.
+    reported: an explicit objective and every core component plus any triggered model element.
+    partial: an objective with some components - the common pattern is population and outcome
+    present, horizon carried in the outcome ("5-year survival" satisfies e6), and moment of use
+    and setting missing. not_reported: no explicit objective and none of the components. A review
+    explicitly unrestricted on a component ("any prediction horizon", "all settings") satisfies
+    that element; silence does not. For a single-model review the model name satisfies e3; e4
+    is triggered only if comparison with other models is an aim.'
+- id: '5'
+  item_no: 5
+  label: Study eligibility criteria, including models of interest and development/validation scope
+  section: methods
+  element: eligibility_criteria
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 6b
+  intent: The methods state the study characteristics a primary study had to have (or must not
+    have) to enter the review, say which prediction models were eligible - specific named models,
+    or the model-level criteria any model had to meet - and say whether model development studies,
+    validation studies, or both were eligible.
+  required_elements:
+  - id: 5.e1
+    kind: core
+    text: The study characteristics used to decide eligibility are stated explicitly as inclusion
+      (and any exclusion) criteria - for example the target population, the outcome predicted,
+      the setting, the study design, or the publication period or language.
+  - id: 5.e2
+    kind: core
+    text: 'The report says which prediction models were eligible: either the specific model(s)
+      of interest are named, or the model-level criteria are stated that any model had to meet
+      (for example multivariable models predicting the review outcome, a minimum number of predictors,
+      exclusion of single-factor or prognostic-factor studies).'
+  - id: 5.e3
+    kind: core
+    text: The report states whether model development studies, model validation studies, or both
+      were eligible for inclusion.
+  signal_terms:
+  - inclusion criteria
+  - exclusion criteria
+  - eligible
+  - studies were included if
+  - multivariable prediction model
+  - development or validation
+  - external validation studies
+  - PICOTS
+  - we excluded studies
+  assessor_notes: 'reported: explicit study-level criteria, an explicit statement of which models
+    were eligible (named models or model-level criteria), and an explicit statement on development
+    versus validation scope. partial: the common case of a PICOTS-style list of population, outcome
+    and design that never says whether development studies, validation studies, or both were sought;
+    or criteria that define studies but never say what qualified as a prediction model. not_reported:
+    no eligibility criteria stated. For e2, a review of one or more named models (e.g. "external
+    validations of the EuroSCORE II") satisfies e2 by naming them; a review of all models for
+    an outcome satisfies e2 only if it states what counted as an eligible model. For e3, the scope
+    must be stated, not inferred: a review titled as a review of "validation studies" satisfies
+    e3 only if the methods confirm what was eligible; "studies developing and/or validating a
+    model" satisfies e3. Exclusion reasons that appear only in the flow diagram (item 14) do not
+    count as criteria. Criteria given in the objectives (item 4) rather than in a methods eligibility
+    statement count only when they are presented as criteria for including studies. Exclusion
+    criteria are not required when none were applied; the item asks for the criteria used.'
+- id: '6'
+  item_no: 6
+  label: Information sources and the date each was last searched
+  section: methods
+  element: information_sources
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: Every source used to find studies - bibliographic databases, trial or study registers,
+    websites, organisations, reference lists, citation searching, contact with experts - is named,
+    and the date each was last searched or consulted is given.
+  required_elements:
+  - id: 6.e1
+    kind: core
+    text: Every information source searched or consulted to identify studies is named, including
+      each bibliographic database (with platform or interface where relevant) and any other source
+      used, such as registers, websites, organisations, reference lists of included studies or
+      reviews, citation tracking, or contact with experts.
+  - id: 6.e2
+    kind: core
+    text: The date on which each searched source was last searched or consulted is given (a single
+      date suffices when the report states that it applies to all sources, and after a search
+      update the update date is the one that counts).
+  signal_terms:
+  - we searched
+  - MEDLINE
+  - Embase
+  - Web of Science
+  - Cochrane Library
+  - from inception to
+  - last searched on
+  - search was updated
+  - reference lists
+  - grey literature
+  assessor_notes: 'reported: all sources are named and a last-search date (at least month and
+    year) is given for each database, register, website or citation index searched. partial: the
+    common case of databases named with no search date, or a date given for the main database
+    search while other searched sources (a register, Google Scholar, a website, a later update)
+    carry none; or sources named only vaguely ("and other sources") while dates are given. not_reported:
+    no information sources named. For e2, "from inception to 15 March 2022" or "searched up to
+    March 2022" is accepted as the date of last search; a year alone ("until 2021") is not. Reference-list
+    checking of the included studies is dated by the search it follows and needs no separate date;
+    forward citation searching in a citation index does need one. Search dates given only in the
+    abstract or only in the PRISMA flow diagram caption still count if they are in the ingested
+    report body or figure caption; dates appearing only in an un-ingested supplement do not. The
+    full search strings belong to leaf 7, not here.'
+- id: '7'
+  item_no: 7
+  label: Full search strategies for all databases, registers and websites, with filters and limits
+  section: methods
+  element: search_strategy
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: 'A reader can rerun the searches: the complete search strategy, exactly as run, is presented
+    for every database, register and website searched, and any search filter or limit applied
+    (for example a prediction-model search filter, date, language or publication-type limits)
+    is shown or stated.'
+  required_elements:
+  - id: 7.e1
+    kind: core
+    text: A full, reproducible search strategy - all search terms with their Boolean operators,
+      field tags or subject headings, as run - is presented for at least one database, either
+      in the ingested text (main text or supplement) or through a specific, resolvable pointer
+      (URL, DOI, registration record or named repository).
+  - id: 7.e2
+    kind: core
+    text: Full strategies of the same standard are presented (or resolvably pointed to) for every
+      other database, register and website searched, not only the main database.
+  - id: 7.e3
+    kind: core
+    text: Any search filters and limits used (for example a published prediction-model or prognosis
+      filter, date, language, publication-type, or human-only limits) are stated or are visible
+      in the reproduced strategies, or the report states that none were applied.
+  signal_terms:
+  - search strategy
+  - search terms
+  - search string
+  - MeSH
+  - Boolean
+  - search filter
+  - Geersing filter
+  - Ingui filter
+  - limited to English
+  - full search strategy is provided in
+  assessor_notes: 'Score the presence of the strategy or of a resolvable pointer to it, never
+    its quality. reported: full strategies for every database, register and website searched,
+    with filters and limits stated or visible. partial: the common cases are a full strategy for
+    MEDLINE only with the other databases said to be "adapted"; a list of key terms or concepts
+    without the executable string; or full strategies without any indication of the limits applied.
+    not_reported: only the databases are named (leaf 6) and the search is described in a phrase
+    ("terms related to prediction models and sepsis"). A list of keywords combined with AND/OR
+    in prose is not a full strategy. A strategy in an ingested supplement counts fully. A bare
+    cross-reference to a supplementary file that was not ingested ("see Appendix 1") cannot be
+    verified and does not satisfy e1/e2 unless it carries a resolvable link (URL, DOI, registry
+    record such as a PROSPERO entry holding the strategy, named repository); "available on request"
+    never counts. When only one electronic source was searched, e2 is present whenever e1 is.
+    For e3, a strategy reproduced verbatim with no limit lines, or an explicit "no language or
+    date restrictions were applied", is present; naming a filter by citation (e.g. "the Geersing
+    et al. filter") is present. Limits that appear only in the eligibility criteria (leaf 5) and
+    are not said to have been applied in the search do not satisfy e3.'
+- id: '8'
+  item_no: 8
+  label: Study selection process - reviewers, independence, automation
+  section: methods
+  element: selection_process
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: The report explains how records and full-text reports were judged against the eligibility
+    criteria, how many reviewers judged each record and each report, whether they worked independently,
+    and, when automation tools were used, what they were and how they were used.
+  required_elements:
+  - id: 8.e1
+    kind: core
+    text: The method used to decide eligibility is described - for example screening of titles
+      and abstracts followed by full-text assessment against the eligibility criteria, with the
+      platform or process used.
+  - id: 8.e2
+    kind: core
+    text: The number of reviewers who screened each record (title/abstract stage) is stated.
+  - id: 8.e3
+    kind: core
+    text: The number of reviewers who assessed each full-text report retrieved is stated.
+  - id: 8.e4
+    kind: core
+    text: The report states whether the reviewers worked independently (for example independent
+      double screening, or one reviewer screening with a second checking a sample or the exclusions).
+  - id: 8.e5
+    kind: conditional
+    trigger: An automation tool was used in study selection - software that ranks, classifies,
+      excludes or includes records automatically or semi-automatically (machine-learning prioritisation
+      or classifiers, active learning, large language model screening), as opposed to software
+      used only to manage records, remove duplicates or record human decisions.
+    text: The automation tool is identified (name, and version where relevant) and the way it
+      was used is described - at which stage, and whether it replaced or assisted human decisions,
+      including any stopping rule or threshold.
+  signal_terms:
+  - two reviewers independently screened
+  - titles and abstracts
+  - full-text
+  - disagreements were resolved
+  - third reviewer
+  - Rayyan
+  - Covidence
+  - ASReview
+  - machine learning
+  - screened in duplicate
+  assessor_notes: 'reported: a two-stage (or equivalent) process, the number of reviewers at each
+    stage, and the independence statement, plus automation details when automation was used. partial:
+    the common case "two reviewers independently screened titles and abstracts" with nothing on
+    who assessed full texts; or the process described without saying how many people did it; or
+    "screening was performed in Rayyan" with no reviewer information. not_reported: selection
+    is not described at all, or only the flow numbers (leaf 14) are given. A single statement
+    covering both stages ("two reviewers independently screened all titles, abstracts and full
+    texts") satisfies e2, e3 and e4 together. "In duplicate" without "independently" satisfies
+    e2/e3 but not e4 unless independence is otherwise clear; "one reviewer screened, a second
+    checked a 10% random sample" satisfies the number and independence elements because it states
+    how the work was shared. How disagreements were resolved is supportive context but is not
+    a separate required element. e5 drops out when no automation tool is mentioned or when the
+    only software is a screening platform used to record human decisions (Covidence, Rayyan, EndNote);
+    if the report says such a platform''s machine-learning ranking or auto-exclusion features
+    were used, e5 is triggered.'
+- id: '9'
+  item_no: 9
+  label: Data collection process - reviewers, independence, contact with investigators, automation
+  section: methods
+  element: data_collection_process
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: The report explains how data were extracted from study reports, how many reviewers extracted
+    from each report, whether they worked independently, whether and how study investigators were
+    approached to obtain or confirm data, and, when automation tools were used, what they were
+    and how they were used.
+  required_elements:
+  - id: 9.e1
+    kind: core
+    text: The method used to collect data from the reports is described - for example a standardised
+      (piloted) extraction form, a form built on a named framework such as CHARMS, or the software
+      in which extraction was recorded.
+  - id: 9.e2
+    kind: core
+    text: The number of reviewers who extracted data from each report is stated.
+  - id: 9.e3
+    kind: core
+    text: The report states whether the reviewers worked independently (for example independent
+      double extraction, or extraction by one reviewer verified by a second).
+  - id: 9.e4
+    kind: core
+    text: The report states whether study investigators were contacted to obtain missing data
+      or to confirm extracted data, and if so how; an explicit statement that investigators were
+      not contacted also satisfies this element.
+  - id: 9.e5
+    kind: conditional
+    trigger: An automation tool was used in data collection - software that extracts data automatically
+      or semi-automatically (for example large language model or other machine-learning extraction,
+      or figure-digitising software used to read values from plots), as opposed to a form or database
+      used only to record human extraction.
+    text: The automation tool is identified (name, and version where relevant) and the way it
+      was used in extraction is described, including whether its output was checked by a human
+      reviewer.
+  signal_terms:
+  - data extraction
+  - extracted independently
+  - extraction form
+  - CHARMS
+  - piloted
+  - checked by a second reviewer
+  - contacted the authors
+  - corresponding authors
+  - WebPlotDigitizer
+  - in duplicate
+  assessor_notes: 'reported: extraction method, number of extractors, independence, an answer
+    on contact with investigators, plus automation details when automation was used. partial:
+    the common case "data were extracted by two reviewers using a CHARMS-based form" with no word
+    on independence or on contacting study authors. not_reported: data collection is never described.
+    Decision on e4: it is CORE, not conditional. The checklist wording ("any processes for obtaining
+    or confirming data from study investigators") follows the "describe any ..." pattern used
+    for 12b, 12c and 13 - the topic always applies, a statement that investigators were not contacted
+    satisfies it, and silence is absent, because silence cannot be told apart from a process that
+    was used but not reported. A statement made under leaf 10c ("authors were contacted for missing
+    C-statistics") is the same process and satisfies e4 wherever it appears. e1 is satisfied by
+    naming the framework or form ("a standardised form based on CHARMS"); a bare "data were extracted"
+    is not a method. "Extracted by one reviewer and checked by a second" satisfies e2 and e3.
+    e5 drops out when no automation is mentioned or when the only software is a spreadsheet, REDCap,
+    Covidence or similar used to record human extraction.'
+- id: 10a
+  item_no: 10
+  label: Data items sought from each study, listed and defined
+  section: methods
+  element: data_items
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 9b
+  intent: The report lists every item for which data were sought from each included study - both
+    study-level characteristics and model details - and defines any item whose meaning is not
+    self-evident, so a reader knows exactly what was extracted.
+  required_elements:
+  - id: 10a.e1
+    kind: core
+    text: The study-level items sought are listed - for example study design and data source,
+      country and setting, study dates, participant characteristics, sample size and number of
+      events, funding or conflicts of interest.
+  - id: 10a.e2
+    kind: core
+    text: The model-level items sought are listed - for example the outcome and its definition,
+      prediction horizon, predictors, modelling method, handling of missing data, type of validation,
+      and model presentation.
+  - id: 10a.e3
+    kind: core
+    text: Items whose meaning is not self-evident are defined - for example what was counted as
+      a separate model or as an external validation, how outcomes or settings were categorised
+      - either in the text or by reference to a published framework that defines them (such as
+      CHARMS).
+  signal_terms:
+  - data items
+  - we extracted
+  - extracted information on
+  - CHARMS
+  - study characteristics
+  - model characteristics
+  - candidate predictors
+  - modelling method
+  - type of validation
+  assessor_notes: 'reported: study-level and model-level items are both listed (in text, a table,
+    or an ingested supplement) and non-obvious items are defined or tied to a defining framework.
+    partial: the common case "data were extracted using the CHARMS checklist" plus a few named
+    items, where one level (usually study-level or model-level) is listed and the other is not;
+    or full lists with no definition of ambiguous items such as what counted as a distinct model.
+    not_reported: no extracted items are named. Naming a published extraction framework (CHARMS)
+    and stating that its items were extracted satisfies e1 and e2 when the report says the framework''s
+    items were extracted in full; citing CHARMS only as general guidance does not list anything.
+    A framework citation counts for e3 in the way a cited source counts for definitions in TRIPOD+AI
+    9b. Performance measures are scored under 10b, not here, and the results tables (leaf 15)
+    do not substitute for a methods list, although a methods statement pointing to a defined extraction
+    table does.'
+- id: 10b
+  item_no: 10
+  label: Model performance measures sought
+  section: methods
+  element: performance_measures_sought
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 12e
+  intent: The methods say which measures of predictive performance the review set out to extract
+    for each model - for example measures of discrimination, calibration, overall fit, or clinical
+    utility.
+  required_elements:
+  - id: 10b.e1
+    kind: core
+    text: The model performance measures that were sought are stated, at least by measure family
+      (discrimination, calibration, overall fit, clinical utility) and preferably by named statistic
+      (C statistic or AUC, calibration slope, observed/expected ratio, Brier score, net benefit).
+  signal_terms:
+  - performance measures
+  - C statistic
+  - AUC
+  - discrimination
+  - calibration
+  - observed to expected ratio
+  - calibration slope
+  - Brier score
+  - net benefit
+  - sensitivity and specificity
+  assessor_notes: 'This leaf carries a single required element, so it is BINARY: partial is unreachable
+    and must not be returned. reported: the measures sought are named in the methods, either as
+    families ("we extracted measures of discrimination and calibration") or as statistics. not_reported:
+    the methods say only that "performance" or "model performance" was extracted, or the measures
+    appear only in results tables. Unlike TRIPOD+AI 12e, the item does not require both discrimination
+    and calibration to be sought, nor a rationale for the choice; scoring here is on whether the
+    sought measures are stated, not on whether the choice was adequate. A statement that the review
+    sought only discrimination, if explicit, is reported.'
+- id: 10c
+  item_no: 10
+  label: Handling of desired but unreported data items
+  section: methods
+  element: unreported_data_handling
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '11'
+  intent: The report says what the review did when a study did not report a data item or performance
+    measure it wanted - for example contacting authors, deriving the value from other reported
+    information, or recording it as not reported.
+  required_elements:
+  - id: 10c.e1
+    kind: core
+    text: The approach taken to desired but unreported data items (including performance estimates
+      and their precision) is stated - for example contacting study authors, calculating or estimating
+      values from other reported information, recording them as missing or unclear, or excluding
+      the estimate from synthesis; an explicit statement that all sought items were available
+      also satisfies this element.
+  signal_terms:
+  - not reported
+  - were calculated from
+  - estimated using
+  - contacted the authors
+  - standard error was derived
+  - Debray
+  - missing information
+  - where not reported
+  - recorded as unclear
+  assessor_notes: 'This leaf carries a single required element, so it is BINARY: partial is unreachable
+    and must not be returned. reported: any explicit description of what was done about unreported
+    items, such as "when the C statistic''s standard error was not reported it was derived from
+    the confidence interval or approximated from sample size and events (Debray et al.)" or "authors
+    were contacted; unresolved items were recorded as not reported". not_reported: silence. The
+    item asks how unreported items were handled, not for the computational detail of any derivation,
+    so naming the approach suffices and a cited formula is supportive only. A statement that authors
+    were contacted counts here and also for leaf 9.e4. Handling of missing participant data inside
+    the primary studies (imputation by the original authors) is a data item (10a), not this leaf.'
+- id: '11'
+  item_no: 11
+  label: Methods for risk of bias and applicability assessment
+  section: methods
+  element: risk_of_bias_applicability_methods
+  role: method
+  paired_with:
+  - '16'
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: The report names the tool or method used to judge risk of bias in the included studies
+    and their applicability to the review question, makes clear the assessment was made separately
+    for each model development and each validation, and says how many reviewers assessed each
+    study and whether they worked independently.
+  required_elements:
+  - id: 11.e1
+    kind: core
+    text: The tool or method used to assess risk of bias is named (typically PROBAST) or, if bespoke,
+      its criteria are described.
+  - id: 11.e2
+    kind: core
+    text: The report states that applicability of the included studies to the review question
+      was assessed and by what means (for example the PROBAST applicability domains).
+  - id: 11.e3
+    kind: core
+    text: The report makes clear that the assessments were made separately for each model development
+      and each model validation (rather than once per publication).
+  - id: 11.e4
+    kind: core
+    text: The number of reviewers who assessed each study is stated.
+  - id: 11.e5
+    kind: core
+    text: The report states whether the reviewers worked independently.
+  signal_terms:
+  - PROBAST
+  - risk of bias
+  - applicability
+  - concerns regarding applicability
+  - two reviewers independently assessed
+  - signalling questions
+  - for each model
+  - development and validation
+  - QUADAS-2
+  assessor_notes: 'reported: tool named for risk of bias, applicability assessment stated, assessment
+    unit is each model development or validation, and reviewer number and independence are given.
+    partial: the common case "risk of bias was assessed with PROBAST by two reviewers" - which
+    gives the tool and number but not applicability (unless stated), not the model-level unit,
+    and not independence. not_reported: no risk of bias or quality assessment method described.
+    For e2, PROBAST contains applicability domains but many reviews apply only its risk-of-bias
+    part, so naming PROBAST alone does not satisfy e2; the report must say that applicability
+    (or concerns about applicability) was assessed. For e3, "PROBAST was applied to each model
+    development and each external validation", "assessment was performed per model", or use of
+    the separate PROBAST development and validation versions for the respective analyses satisfies
+    it; "for each included study" does not. In a review restricted to validations of one model,
+    "each validation was assessed" satisfies e3. Tools other than PROBAST (QUADAS-2, CHARMS-based
+    appraisal, Newcastle-Ottawa, bespoke criteria) satisfy e1 when named or described; whether
+    the tool was appropriate is a quality judgement and is not scored. For e4/e5 the same reading
+    as leaf 8 applies: "in duplicate" gives the number but not independence; "one assessed, a
+    second checked" gives both. Results of the assessment belong to leaf 16.'
+- id: 12a
+  item_no: 12
+  label: Methods for synthesising performance estimates, with meta-analysis specifics
+  section: methods
+  element: synthesis_methods
+  role: method
+  paired_with:
+  - 18a
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 12d
+  intent: The review explains how the performance estimates gathered for each model were brought
+    together - narratively, in tables, or by statistical pooling - and, where they were pooled,
+    gives the meta-analysis model, the scale on which estimates were pooled, how between-study
+    heterogeneity was measured and dealt with, and the software used.
+  required_elements:
+  - id: 12a.e1
+    kind: core
+    text: The approach used to combine or summarise the performance estimates of each model across
+      studies is stated - for example a narrative or tabular summary, medians and ranges, or meta-analysis
+      - together with the performance measures it was applied to.
+  - id: 12a.e2
+    kind: conditional
+    trigger: A meta-analysis (statistical pooling of performance estimates) was carried out.
+    text: The meta-analysis model is specified, including how between-study heterogeneity was
+      handled in it - for example a random-effects model with a named estimator, a decision not
+      to pool when heterogeneity was too large, or a Bayesian hierarchical model with stated priors.
+  - id: 12a.e3
+    kind: conditional
+    trigger: A meta-analysis (statistical pooling of performance estimates) was carried out.
+    text: The scale on which each performance measure was pooled is stated - any transformation
+      applied before pooling (for example logit C-statistic, log observed:expected ratio) or an
+      explicit statement that estimates were pooled untransformed - along with any calculations
+      used to derive missing standard errors or intervals for pooling.
+  - id: 12a.e4
+    kind: conditional
+    trigger: A meta-analysis (statistical pooling of performance estimates) was carried out.
+    text: The statistics used to quantify between-study heterogeneity in model performance are
+      named - for example tau-squared, I-squared, or a prediction interval.
+  - id: 12a.e5
+    kind: conditional
+    trigger: A meta-analysis (statistical pooling of performance estimates) was carried out.
+    text: The software package(s) used for the meta-analysis are named.
+  signal_terms:
+  - random-effects meta-analysis
+  - restricted maximum likelihood
+  - logit transformation
+  - log O/E ratio
+  - 95% prediction interval
+  - tau-squared
+  - I2
+  - metamisc
+  - narrative synthesis
+  - Hartung-Knapp
+  assessor_notes: 'e1 is always required: a review that only tabulated study-level results satisfies
+    it by stating that estimates were summarised descriptively or narratively (with the measures
+    involved); silence about how results were combined is absent. e2-e5 apply only when estimates
+    were statistically pooled - if no pooling was done they drop out and e1 alone decides the
+    verdict. reported: e1 plus every triggered meta-analysis element. partial: the pooling approach
+    is named (e.g. "random-effects meta-analysis") but the pooling scale, heterogeneity statistics
+    or software are missing - the common case. not_reported: no description of how performance
+    estimates were combined. Near-misses: naming a random-effects model satisfies e2 but not e4
+    (it says how heterogeneity was handled, not how it was quantified); a heterogeneity statistic
+    named only in the results, never in the methods, may be credited to e4 if it is clearly the
+    method applied, but note this in the rationale. e3 requires the scale to be stated even when
+    no transformation was used; silence about the pooling scale is absent. Methods for exploring
+    CAUSES of heterogeneity (subgroups, meta-regression) belong to 12b, not here. Judge whether
+    the methods are reported, not whether they were appropriate.'
+- id: 12b
+  item_no: 12
+  label: Methods for exploring causes of heterogeneity in model performance
+  section: methods
+  element: heterogeneity_investigation_methods
+  role: method
+  paired_with:
+  - 18b
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 12d
+  intent: The review describes how it looked for explanations of between-study variation in a
+    model's performance - the technique, the study characteristics examined, and whether each
+    investigation was planned in advance - or states plainly that no such investigation was done.
+  required_elements:
+  - id: 12b.e1
+    kind: core
+    text: The method used to explore possible causes of heterogeneity in model performance is
+      named (for example subgroup analysis or meta-regression), or the review explicitly states
+      that no such exploration was carried out or was possible (with or without a reason).
+  - id: 12b.e2
+    kind: conditional
+    trigger: At least one investigation of possible causes of heterogeneity was carried out.
+    text: The study-level characteristics examined as possible sources of heterogeneity are identified
+      - for example case-mix, setting, outcome definition, risk of bias, or region.
+  - id: 12b.e3
+    kind: conditional
+    trigger: At least one investigation of possible causes of heterogeneity was carried out.
+    text: Whether each investigation was planned in advance (for example in the protocol) or decided
+      after seeing the data is stated.
+  signal_terms:
+  - subgroup analysis
+  - meta-regression
+  - sources of heterogeneity
+  - pre-specified
+  - post hoc
+  - stratified by
+  - too few studies to explore heterogeneity
+  - case-mix
+  assessor_notes: 'Always applicable. An explicit statement that heterogeneity was not explored,
+    or could not be (e.g. too few studies), satisfies e1 and makes e2-e3 drop out, so the leaf
+    is reported. Silence about exploring heterogeneity is not_reported, never not_applicable.
+    reported: method named, the characteristics examined identified, and planned/unplanned status
+    given. partial: subgroup analyses or meta-regression mentioned but without the characteristics
+    examined, or without saying whether they were pre-planned - the latter is the usual partial.
+    not_reported: nothing on exploring causes of heterogeneity. Near-miss: quantifying heterogeneity
+    (I-squared, prediction intervals) is 12a, not an exploration of its causes. A pre-specified
+    analysis can be credited for e3 when the review says the analysis was defined in its registered
+    protocol; a protocol pointer alone, without saying the analysis was in it, is absent. Subgroup
+    analyses framed as sensitivity analyses (e.g. excluding high risk-of-bias studies) belong
+    to 12c unless the authors present them as explaining heterogeneity.'
+- id: 12c
+  item_no: 12
+  label: Sensitivity analysis methods
+  section: methods
+  element: sensitivity_analysis_methods
+  role: method
+  paired_with:
+  - 18c
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: The review describes each analysis used to check whether its synthesised results hold
+    up under different choices - what was changed and how - or states that no sensitivity analysis
+    was done.
+  required_elements:
+  - id: 12c.e1
+    kind: core
+    text: Each sensitivity analysis is described by what was varied relative to the main synthesis
+      (for example excluding studies at high risk of bias, using an alternative pooling method
+      or transformation, or restricting to external validations), or the review explicitly states
+      that no sensitivity analysis was performed.
+  signal_terms:
+  - sensitivity analysis
+  - robustness
+  - excluding studies at high risk of bias
+  - leave-one-out
+  - alternative estimator
+  - restricted to
+  - no sensitivity analyses were performed
+  assessor_notes: 'This leaf carries a single required element, so it is BINARY: partial is unreachable
+    and must not be returned. Always applicable: an explicit statement that no sensitivity analysis
+    was done satisfies the element; silence is not_reported. reported: each sensitivity analysis
+    is named by what it changes. not_reported: no mention, or a bare "sensitivity analyses were
+    performed" that does not say what was varied. Near-misses: a sensitivity analysis appearing
+    only in the results with no methods description may still be credited if its design is fully
+    evident there - say so in the rationale. Investigations of causes of heterogeneity belong
+    to 12b. Judge reporting, not whether the chosen sensitivity analyses were sensible.'
+- id: '13'
+  item_no: 13
+  label: Methods for assessing certainty in the body of evidence
+  section: methods
+  element: certainty_assessment_methods
+  role: method
+  paired_with:
+  - '19'
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: The review names the approach used to judge how much confidence can be placed in the
+    evidence about each prediction model's performance, or states that certainty was not assessed.
+  required_elements:
+  - id: 13.e1
+    kind: core
+    text: The approach used to rate the certainty (or confidence) in the body of evidence for
+      a prediction model is identified - a named framework such as GRADE or an adaptation of it
+      for prognostic or prediction model reviews, or a described set of criteria - or the review
+      explicitly states that certainty of the evidence was not assessed.
+  signal_terms:
+  - GRADE
+  - certainty of evidence
+  - confidence in the evidence
+  - quality of evidence
+  - downgraded for
+  - imprecision
+  - inconsistency
+  - indirectness
+  assessor_notes: 'This leaf carries a single required element, so it is BINARY: partial is unreachable
+    and must not be returned. Always applicable: an explicit statement that certainty was not
+    assessed satisfies the element; silence is not_reported. reported: a named framework or described
+    criteria. not_reported: no mention, or a bare claim that "the certainty of evidence was evaluated"
+    with no approach identified. Near-misses: a risk-of-bias tool (e.g. PROBAST) is item 11, not
+    a certainty assessment of the body of evidence - do not credit it here. A statement that GRADE
+    was "not applicable" or "not designed for prediction models" counts as an explicit not-done
+    statement. Do not judge whether the framework suits prediction models.'
+- id: '14'
+  item_no: 14
+  label: Results of search and selection, from records to included studies and models
+  section: results
+  element: study_selection_flow
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 20a
+  intent: 'The review traces its search through to its final evidence base: how many records the
+    searches returned, how many were removed at each screening stage, and how many studies and
+    how many prediction models ended up included - typically in a PRISMA-style flow diagram.'
+  required_elements:
+  - id: 14.e1
+    kind: core
+    text: The number of records identified by the searches is given (in total or per source).
+  - id: 14.e2
+    kind: core
+    text: The numbers passing through the intermediate selection stages are given - for example
+      records after de-duplication, records screened and excluded on title/abstract, and full-text
+      reports assessed and excluded - so that the path from records identified to studies included
+      can be followed.
+  - id: 14.e3
+    kind: core
+    text: The number of studies (or reports) included in the review is given.
+  - id: 14.e4
+    kind: core
+    text: The number of prediction models included (or the number of model developments and validations
+      they contain) is given.
+  signal_terms:
+  - flow diagram
+  - PRISMA
+  - records identified
+  - after removing duplicates
+  - full-text articles assessed
+  - studies were included
+  - models were included
+  - external validations
+  assessor_notes: 'reported: records identified, the intermediate screening counts, the number
+    of included studies and the number of included models all present. partial: the usual case
+    is a standard PRISMA flow ending at studies, with no count of models (e4 absent); or a bare
+    "n studies were included" with no search yield. not_reported: none of these counts. A flow
+    diagram satisfies e1-e3 when its counts are legible in the ingested text; if the figure did
+    not survive ingestion, say so in the rationale rather than penalising silently. A flow diagram
+    is recommended but not required - a narrative account with the same numbers is equivalent.
+    e4 is met by a count of models, or of model developments/validations, stated anywhere in the
+    results (text, table, or diagram); it is not met by a table listing models that the reader
+    must count. Reasons for full-text exclusion are good practice but not required by this item.'
+- id: '15'
+  item_no: 15
+  label: Characteristics of included studies and models, with citations
+  section: results
+  element: study_model_characteristics
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 20b
+  intent: The review presents, for each included study and model, the characteristics its data
+    extraction was set up to collect (item 10a), and cites every included study report so readers
+    can trace each entry to its source.
+  required_elements:
+  - id: 15.e1
+    kind: core
+    text: Characteristics of each included study are presented individually - for example design,
+      setting, country, population, sample size, number of outcome events, data dates.
+  - id: 15.e2
+    kind: core
+    text: Details of each included model are presented individually - for example predictors,
+      modelling method, outcome and prediction horizon, and whether the study developed, internally
+      validated or externally validated the model.
+  - id: 15.e3
+    kind: core
+    text: Each included study report is cited (a reference for every included study).
+  signal_terms:
+  - characteristics of included studies
+  - Table 1
+  - study characteristics
+  - model characteristics
+  - predictors included
+  - sample size
+  - number of events
+  - supplementary table
+  assessor_notes: 'Presentation must be per study and per model (typically a characteristics table);
+    aggregate summaries alone ("most studies were retrospective", "median sample size 500") do
+    not satisfy e1 or e2. Check against item 10a: if the characteristics shown omit many of the
+    items listed as extracted there, mark the affected element absent and explain in the rationale.
+    reported: per-study characteristics, per-model details, and citations for every included study.
+    partial: a study table with no model details (or vice versa), or tables with no references.
+    not_reported: only aggregate descriptions with no study-level presentation. Tables in supplementary
+    material count if ingested. Model performance estimates belong to 17, risk-of-bias results
+    to 16.'
+- id: '16'
+  item_no: 16
+  label: Risk of bias and applicability results per model development and validation
+  section: results
+  element: risk_of_bias_applicability_results
+  role: result
+  paired_with:
+  - '11'
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: The review gives the outcome of its risk-of-bias and applicability assessments for each
+    included study, reported separately for each model development and each model validation that
+    the study contains.
+  required_elements:
+  - id: 16.e1
+    kind: core
+    text: The risk-of-bias judgement is reported for each model development and each model validation
+      in each included study (for a study with only one analysis, the study-level judgement suffices).
+  - id: 16.e2
+    kind: core
+    text: The applicability judgement (concern about applicability to the review question) is
+      reported for each model development and each model validation in each included study (for
+      a study with only one analysis, the study-level judgement suffices).
+  signal_terms:
+  - risk of bias
+  - PROBAST
+  - applicability concerns
+  - high risk of bias
+  - low concern
+  - analysis domain
+  - per model
+  - traffic light
+  assessor_notes: 'Unit of reporting: each development or validation analysis within each study,
+    not only the study. Where a study both develops and validates, or validates several models,
+    the element needs separate judgements for each; a single study-level rating then makes the
+    element absent unless the authors state it applies to every analysis. Aggregate summaries
+    alone ("78% of studies were at high risk of bias", a summary bar chart across studies) do
+    not satisfy either element. A per-analysis table or traffic-light plot does. Domain-level
+    detail is not required but is commonly present. reported: per-analysis risk of bias and per-analysis
+    applicability. partial: risk of bias per analysis with applicability missing (the common case),
+    or both given only at study level when studies contain several analyses. not_reported: no
+    assessment results, or aggregate figures only. Supplementary tables count if ingested. Do
+    not judge whether the ratings were correct.'
+- id: '17'
+  item_no: 17
+  label: Performance estimates with intervals for each model and evaluation, internal vs external
+  section: results
+  element: individual_study_performance
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 23a
+  intent: The review lists, for every model and every evaluation of it in the included studies,
+    the extracted performance estimates with their confidence intervals, says whether each comes
+    from internal or external validation, and for internal validation names the method used.
+  required_elements:
+  - id: 17.e1
+    kind: core
+    text: Performance estimates are presented for each included model in every evaluation of it
+      - all developments and validations, not only those that entered a synthesis.
+  - id: 17.e2
+    kind: core
+    text: Each performance estimate is accompanied by a confidence interval (or standard error),
+      or, where the source study did not provide one and it could not be derived, that is stated.
+  - id: 17.e3
+    kind: core
+    text: Each estimate is identified as coming from internal validation (including apparent performance)
+      or from external validation.
+  - id: 17.e4
+    kind: conditional
+    trigger: At least one presented estimate relates to internal (or apparent) validation.
+    text: The internal validation method behind each such estimate is given - for example apparent
+      performance, split-sample, cross-validation, or bootstrapping.
+  signal_terms:
+  - C-statistic (95% CI)
+  - AUC
+  - observed:expected ratio
+  - calibration slope
+  - external validation
+  - internal validation
+  - bootstrap
+  - cross-validation
+  - not reported
+  assessor_notes: 'reported: per-model, per-evaluation estimates, each with an interval (or an
+    explicit note that none was available), labelled internal or external, with the internal validation
+    method where relevant. partial: the common cases are point estimates without intervals and
+    without any note that intervals were unavailable (e2 absent), or a table that mixes development
+    and validation results with no internal/external label (e3 absent). not_reported: no study-level
+    performance estimates, or only pooled results. Forest plots showing each study estimate with
+    its interval satisfy e1-e2 for the estimates shown, but only cover the evaluations that were
+    pooled - if other evaluations are omitted e1 is absent. Range statements ("C-statistics ranged
+    from 0.62 to 0.81") are not per-model presentation. Score the presence of reporting, not whether
+    the primary studies'' performance was good. Tables in supplementary material count if ingested.'
+- id: 18a
+  item_no: 18
+  label: Results of syntheses of model performance, with contributing estimates
+  section: results
+  element: synthesis_results
+  role: result
+  paired_with:
+  - 12a
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 23a
+  - 23b
+  intent: The review presents what its synthesis of each model's performance found and which study
+    estimates fed into it; where estimates were pooled, it gives for each model and each performance
+    measure the summary estimate, its confidence or credible interval, and the heterogeneity measures.
+  required_elements:
+  - id: 18a.e1
+    kind: core
+    text: The result of synthesising each model's performance is presented - a pooled estimate,
+      or for a non-statistical synthesis a cross-study summary such as a median and range or a
+      narrative summary of performance per model.
+  - id: 18a.e2
+    kind: core
+    text: The study estimates contributing to each synthesis are identified - for example a forest
+      plot labelled by study, or a table or text listing the contributing studies or validations.
+  - id: 18a.e3
+    kind: conditional
+    trigger: A meta-analysis (statistical pooling of performance estimates) was carried out.
+    text: A summary (pooled) estimate is given for each model and each performance measure that
+      was meta-analysed.
+  - id: 18a.e4
+    kind: conditional
+    trigger: A meta-analysis (statistical pooling of performance estimates) was carried out.
+    text: Each summary estimate carries a confidence or credible interval.
+  - id: 18a.e5
+    kind: conditional
+    trigger: A meta-analysis (statistical pooling of performance estimates) was carried out.
+    text: Measures of between-study heterogeneity are reported for each meta-analysis - for example
+      tau-squared, I-squared, or a prediction interval.
+  signal_terms:
+  - summary C-statistic
+  - pooled O:E ratio
+  - 95% CI
+  - 95% prediction interval
+  - I2
+  - tau
+  - forest plot
+  - based on k validations
+  assessor_notes: 'Always applicable: every review synthesises its findings in some way; a narrative
+    cross-study summary per model satisfies e1, but per-study tables with no cross-study summary
+    do not. e3-e5 apply only when estimates were pooled. reported: e1, e2, and all triggered meta-analysis
+    elements. partial: pooled estimates with CIs but no heterogeneity measure (e5 absent), or
+    pooled estimates with only a count of contributing studies (e2 absent), are the usual partials.
+    not_reported: no synthesis results. e2: a bare count ("pooled across 12 studies") does not
+    identify WHICH estimates contributed; a labelled forest plot or a list does. Forest plots
+    are suggested, not required. e3-e5 are assessed across all pooled analyses: if a pooled measure
+    lacks its interval or heterogeneity measure, the element is absent; note which in the rationale.
+    Heterogeneity-explanation results belong to 18b, sensitivity results to 18c. Judge reporting,
+    not the size of the pooled estimates.'
+- id: 18b
+  item_no: 18
+  label: Results of investigations of causes of heterogeneity, per model
+  section: results
+  element: heterogeneity_investigation_results
+  role: result
+  paired_with:
+  - 12b
+  applicability: conditional
+  applicability_rule: not_applicable when no investigation of possible causes of heterogeneity
+    in model performance was carried out - stated in the methods (12b) or evident from the review.
+    When any such investigation (subgroup analysis, meta-regression) was done, the leaf applies
+    and its results must be reported.
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 23b
+  intent: For each model whose heterogeneity was investigated, the review reports what every planned
+    or conducted subgroup analysis or meta-regression showed.
+  required_elements:
+  - id: 18b.e1
+    kind: core
+    text: Results of the heterogeneity investigations are presented for each model investigated
+      - for example subgroup-specific summary estimates or meta-regression coefficients for each
+      characteristic examined.
+  - id: 18b.e2
+    kind: core
+    text: Results are given for all the investigations described in the methods, none being left
+      unreported.
+  signal_terms:
+  - subgroup analysis
+  - meta-regression
+  - stratified by
+  - explained heterogeneity
+  - by setting
+  - by region
+  - by risk of bias
+  assessor_notes: 'Consult applicability first: if no causes-of-heterogeneity investigation was
+    done (12b says none, or nothing of the kind appears), return not_applicable. If 12b promised
+    investigations that never appear in the results, the leaf APPLIES and e2 is absent. reported:
+    results for each investigated factor per model, covering everything in the methods. partial:
+    some investigations reported and others promised but missing, or results stated qualitatively
+    only ("setting explained some heterogeneity") with no estimates for some factors. not_reported:
+    investigations described in the methods with no results at all. A qualitative statement with
+    no estimates, coefficients or p-values does not satisfy e1 for that factor.'
+- id: 18c
+  item_no: 18
+  label: Results of sensitivity analyses
+  section: results
+  element: sensitivity_analysis_results
+  role: result
+  paired_with:
+  - 12c
+  applicability: conditional
+  applicability_rule: not_applicable when no sensitivity analysis of the synthesised results was
+    carried out - stated in the methods (12c) or evident from the review. When any sensitivity
+    analysis was done, the leaf applies and its results must be reported.
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: The review reports what each sensitivity analysis showed about the robustness of its
+    synthesised results, for every sensitivity analysis it conducted.
+  required_elements:
+  - id: 18c.e1
+    kind: core
+    text: The results of each reported sensitivity analysis are presented so the reader can compare
+      them with the main synthesis - for example the re-estimated summary estimate after excluding
+      studies at high risk of bias.
+  - id: 18c.e2
+    kind: core
+    text: Results are given for all the sensitivity analyses described in the methods, none being
+      left unreported.
+  signal_terms:
+  - sensitivity analysis
+  - robust
+  - after excluding
+  - leave-one-out
+  - when restricted to
+  - results were similar
+  assessor_notes: 'Consult applicability first: no sensitivity analysis done -> not_applicable.
+    If 12c promised sensitivity analyses that never appear in the results, the leaf applies and
+    e2 is absent. reported: re-estimated results (in text, table or figure) for every sensitivity
+    analysis. partial: some analyses reported, others missing; or results given only as a bare
+    verdict ("the results were robust") for some. not_reported: sensitivity analyses described
+    in the methods but no results. A bare "results were unchanged" with no estimates does not
+    satisfy e1. Judge reporting, not whether the findings were robust.'
+- id: '19'
+  item_no: 19
+  label: Certainty of evidence for each prediction model of interest
+  section: results
+  element: certainty_results
+  role: result
+  paired_with:
+  - '13'
+  applicability: conditional
+  applicability_rule: not_applicable when the certainty (or confidence) in the body of evidence
+    was not assessed - stated in the methods (13) or evident from the review. When any certainty
+    assessment was done, the leaf applies and its results must be reported.
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: The review reports the certainty rating reached for the evidence about each prediction
+    model of interest, typically in a summary-of-findings table.
+  required_elements:
+  - id: 19.e1
+    kind: core
+    text: The certainty (or confidence) rating of the body of evidence is reported for each prediction
+      model of interest (and, where rated separately, for each performance measure).
+  signal_terms:
+  - certainty of evidence
+  - GRADE
+  - summary of findings
+  - low certainty
+  - moderate certainty
+  - very low
+  - downgraded
+  assessor_notes: 'This leaf carries a single required element, so it is BINARY: partial is unreachable
+    and must not be returned. Consult applicability first: certainty not assessed -> not_applicable.
+    If 13 described a certainty assessment but no ratings appear, the leaf applies and is not_reported.
+    reported: a rating for every model of interest. not_reported: ratings missing, given for only
+    some models of interest, or given only as an overall statement for the whole review when several
+    models were of interest. Reasons for downgrading are good practice but not required. Risk-of-bias
+    results (16) are not certainty ratings.'
+- id: '20'
+  item_no: 20
+  label: 'Summary of evidence: main findings, with the strengths and limitations of the evidence'
+  section: discussion
+  element: summary_of_evidence
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '25'
+  intent: 'The discussion restates what the review found about the prediction models of interest
+    (which models were evaluated and how they performed) and appraises the body of evidence those
+    findings rest on: what makes it trustworthy and what weakens it.'
+  required_elements:
+  - id: 20.e1
+    kind: core
+    text: The main findings of the review are summarised in the discussion (or a conclusions section)
+      - for example which models were identified or evaluated most often, and what their (summary)
+      performance was.
+  - id: 20.e2
+    kind: core
+    text: Strengths of the included evidence are discussed - properties of the primary studies
+      or of the body of evidence that support confidence in the findings, such as many or large
+      external validations, low risk of bias in some studies, consistent or precise performance
+      estimates, or high certainty ratings.
+  - id: 20.e3
+    kind: core
+    text: Limitations of the included evidence are discussed - weaknesses of the primary studies
+      or of the body of evidence, such as high or unclear risk of bias, applicability concerns,
+      few or small validations, unreported calibration or other measures, poor reporting, between-study
+      heterogeneity, imprecision, or low certainty ratings.
+  signal_terms:
+  - in summary
+  - main findings
+  - this review identified
+  - most models were at high risk of bias
+  - few external validations
+  - calibration was rarely reported
+  - substantial heterogeneity
+  - strength of the evidence
+  - certainty of the evidence
+  assessor_notes: 'reported: a summary of the main findings plus at least one concrete strength
+    AND at least one concrete limitation of the INCLUDED EVIDENCE. partial: the commonest outcome
+    is e1 + e3 without e2 - a findings summary and a list of the primary studies'' weaknesses
+    with no strength of the evidence named; also e1 alone. not_reported: none of the three. The
+    decisive boundary is with leaf 21: item 20 is about the evidence (the included studies, models
+    and their estimates), item 21 about how the REVIEW was conducted. Many papers have one "Strengths
+    and limitations" paragraph mixing both; allocate each statement by its subject. "Most included
+    studies were at high risk of bias", "calibration was seldom reported", "only two external
+    validations existed", "performance varied widely across settings" belong here; "we searched
+    only English language publications", "screening was done by one reviewer", "we did not contact
+    authors", "our search may have missed grey literature" belong to 21. A strength of the review
+    ("we used a comprehensive search", "we followed PRISMA and PROBAST") is NOT a strength of
+    the evidence and does not meet e2. A findings sentence that merely repeats numbers without
+    saying what they show still meets e1; e1 is not met by a discussion that only compares with
+    earlier literature (that is item 22). Judge reporting, not whether the appraisal is correct.'
+- id: '21'
+  item_no: 21
+  label: Strengths and limitations of the review process
+  section: discussion
+  element: review_limitations
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '26'
+  intent: The discussion appraises the review's own methods - search, selection, data collection,
+    appraisal and synthesis - naming what was done well and what could have biased or limited
+    the review.
+  required_elements:
+  - id: 21.e1
+    kind: core
+    text: At least one strength of the review process is discussed, for example a comprehensive
+      or updated search, duplicate independent screening and extraction, use of a dedicated appraisal
+      tool (e.g. PROBAST), contact with study authors, or a prespecified registered protocol.
+  - id: 21.e2
+    kind: core
+    text: At least one limitation of the review process is discussed, for example search restrictions
+      (language, date, databases), possible missed studies or grey literature, single-reviewer
+      steps, unresolved missing data, deviations from the protocol, or methodological choices
+      in the synthesis that could have affected the results.
+  signal_terms:
+  - strengths and limitations of this review
+  - a strength of our review
+  - comprehensive search
+  - two reviewers independently
+  - we restricted to English
+  - may have missed studies
+  - limitation of our review
+  - we did not search grey literature
+  assessor_notes: 'reported: at least one concrete strength and one concrete limitation of how
+    the review was conducted. partial: one of the two - typically limitations of the review with
+    no strength named, or a strengths section with no review-process limitation. not_reported:
+    neither. Allocate statements by subject exactly as in leaf 20: a weakness of the included
+    studies (risk of bias, missing calibration, few validations) is a limitation of the EVIDENCE
+    and does not meet e2 even when it sits under a heading "Limitations of this review"; conversely
+    a review-process point does not count for leaf 20. Boundary case: "we could not perform a
+    meta-analysis because of heterogeneity / too few studies" describes the evidence and belongs
+    to 20; "we chose not to pool / used a fixed-effect model / did not assess publication bias"
+    is a review decision and belongs here. A formulaic sentence naming no concrete feature of
+    the review ("this review has some limitations") meets neither element. Departure from the
+    TRIPOD+AI analogue (26, limitations only): the SRMA item explicitly asks for strengths as
+    well, so strengths are a separate required element.'
+- id: '22'
+  item_no: 22
+  label: Implications for practice, policy and future research in the context of other evidence
+  section: discussion
+  element: implications
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - '25'
+  - 27c
+  intent: The discussion places the review's results beside other evidence and says what they
+    mean for the use of the models in practice or policy and what research should come next.
+  required_elements:
+  - id: 22.e1
+    kind: core
+    text: The results are discussed in the context of other evidence - for example earlier systematic
+      reviews of the same or related models, other primary studies, guideline recommendations,
+      or evidence on models not included.
+  - id: 22.e2
+    kind: core
+    text: Implications for clinical practice or policy are stated - for example whether any model
+      can be recommended for (or should not yet be used in) a named setting or population, what
+      clinicians or guideline developers should do with the models, or what would be needed before
+      implementation.
+  - id: 22.e3
+    kind: core
+    text: Implications for future research are stated specifically - naming at least one of a
+      model, population or setting needing (further) validation, a study design (external or prospective
+      validation, head-to-head comparison, impact study, IPD meta-analysis), or a concrete improvement
+      in conduct or reporting of future studies (e.g. reporting calibration, adhering to TRIPOD).
+  signal_terms:
+  - consistent with a previous review
+  - in contrast to
+  - implications for practice
+  - clinicians should
+  - not yet ready for clinical use
+  - guideline
+  - future studies should
+  - external validation is needed
+  - head-to-head comparison
+  - implications for policy
+  assessor_notes: 'reported: all three elements. partial: one or two - the commonest is e1 + e3
+    (comparison with previous reviews and a research agenda) with nothing said about practice
+    or policy. not_reported: none. e2 is met by a statement on either practice OR policy: PRISMA
+    2020 treats these together and prediction model reviews rarely separate them; a sentence such
+    as "none of these models can currently be recommended for routine use" is a practice implication.
+    e3 follows the TRIPOD+AI 27c boundary: boilerplate ("further research is warranted", "more
+    studies are needed") with no model, population, design or concrete conduct/reporting improvement
+    does not meet it. e1 is not met by comparison among the included studies themselves; it needs
+    evidence from OUTSIDE the review''s included set (prior reviews, guidelines, other models
+    or study types). Do not import the TRIPOD+AI 25 fairness requirement; the SRMA item does not
+    ask for it. Implications stated only in the abstract do not count; they must appear in the
+    main text (a conclusions section counts).'
+- id: 23a
+  item_no: 23
+  label: 'Review registration: register name and number, or a statement of non-registration'
+  section: other_information
+  element: registration
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: true
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 18d
+  intent: The report identifies where the review was registered, giving both the register and
+    the identifier it issued, or says plainly that the review was not registered.
+  required_elements:
+  - id: 23a.e1
+    kind: core
+    text: The register and the review's registration identifier are given (e.g. PROSPERO with
+      its CRD number, or an OSF registration with its DOI or URL). An explicit statement that
+      the review was not registered satisfies this element equally.
+  signal_terms:
+  - PROSPERO
+  - CRD42
+  - registered
+  - registration number
+  - Open Science Framework
+  - osf.io
+  - not registered
+  assessor_notes: 'This leaf carries a single required element, so it is BINARY: partial is unreachable
+    and must not be returned. reported: register plus identifier, or an explicit statement of
+    non-registration (unlike TRIPOD+AI 18d, the SRMA item names this route itself). An identifier
+    whose format unambiguously identifies its register (a PROSPERO "CRD42..." number, an osf.io
+    URL or OSF DOI) counts as naming the register. not_reported: registration never mentioned;
+    a claim of registration with no identifier ("the review was registered in PROSPERO"); or an
+    identifier promised as available on request. The pointer is scored, never the record''s contents.
+    Judge independently of 23b: a registration number is not a statement of where the protocol
+    can be accessed unless the authors present that record as the protocol (see 23b).'
+- id: 23b
+  item_no: 23
+  label: Where the review protocol can be accessed, or that none was prepared
+  section: other_information
+  element: protocol
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: true
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 18c
+  intent: The report tells the reader where the review protocol can be obtained, or states that
+    no protocol was prepared.
+  required_elements:
+  - id: 23b.e1
+    kind: core
+    text: A specific, resolvable location for the review protocol is given - a citation of the
+      published protocol, a supplementary file, a URL or DOI, or a registry record that the authors
+      identify as holding the protocol. An explicit statement that no protocol was prepared satisfies
+      this element equally.
+  signal_terms:
+  - protocol
+  - published protocol
+  - protocol is available
+  - a priori protocol
+  - supplementary file
+  - no protocol was prepared
+  - PROSPERO
+  assessor_notes: 'This leaf carries a single required element, so it is BINARY: partial is unreachable
+    and must not be returned. reported: the protocol''s location is given, or the authors state
+    that no protocol was prepared (the SRMA item names this route itself). A sentence such as
+    "the protocol was registered in PROSPERO (CRD42...)" or "the protocol is available at osf.io/..."
+    counts, because the authors present that record as the protocol; the record''s contents are
+    not judged. not_reported: protocol never mentioned; "a protocol was developed a priori" or
+    "we followed a predefined protocol" with no location; a bare registration statement ("registered
+    in PROSPERO, CRD42...") that never calls the record a protocol - that satisfies 23a, not 23b;
+    and "protocol available on request", which is not a resolvable pointer.'
+- id: 23c
+  item_no: 23
+  label: Amendments to the registration or protocol, described and explained
+  section: other_information
+  element: protocol_amendments
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: false
+  elements_source: checklist_only
+  tripod_ai_analogue: []
+  intent: The report says whether the review departed from what was registered or set out in its
+    protocol and, where it did, what changed and why.
+  required_elements:
+  - id: 23c.e1
+    kind: core
+    text: 'The manuscript states whether the information in the registration or protocol was amended:
+      either it describes each change made (to eligibility, outcomes, performance measures, analyses
+      or other methods) or it states that there were no amendments or deviations.'
+  - id: 23c.e2
+    kind: conditional
+    trigger: The review reports one or more amendments or deviations from its registration or
+      protocol.
+    text: A reason is given for each reported amendment or deviation.
+  signal_terms:
+  - deviation from the protocol
+  - amendment
+  - changes to the protocol
+  - in contrast to the protocol
+  - was not prespecified
+  - post hoc
+  - no deviations
+  - conducted in accordance with the registered protocol
+  assessor_notes: 'Always applicable (never not_applicable). reported: an explicit statement that
+    there were no amendments (e.g. "there were no deviations from the registered protocol", "the
+    review was conducted as specified in the protocol"), in which case e2 drops out; or amendments
+    described together with their reasons. partial: amendments described (e1) but not explained
+    (e2 absent), or reasons for some changes only. not_reported: silence on whether the registration
+    or protocol was followed - including a registered review that never mentions deviations, since
+    the server does not fetch the registry record to compare. Amendments may be reported anywhere
+    (methods, discussion, supplement), and an in-line deviation such as "contrary to our protocol,
+    we also included development studies because ..." meets both elements for that change. A post
+    hoc analysis flagged as not prespecified counts as a described deviation. Where the review
+    explicitly states that it was neither registered nor had a protocol, that statement settles
+    that there was nothing to amend and meets e1. "We followed PRISMA" is not a statement about
+    the protocol and does not meet e1.'
+- id: '24'
+  item_no: 24
+  label: Sources of financial or non-financial support, and the role of funders or sponsors
+  section: other_information
+  element: funding
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: true
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 18a
+  intent: The report says who supported the review, financially or in kind, or that nobody did,
+    and what part any funder or sponsor played in it.
+  required_elements:
+  - id: 24.e1
+    kind: core
+    text: The sources of support for the review are given - financial (grants, contracts, fellowships,
+      with funder named) or non-financial (e.g. supply of data, in-kind support). A statement
+      that the review received no specific support satisfies this element equally.
+  - id: 24.e2
+    kind: conditional
+    trigger: The review received financial or non-financial support from a funder or sponsor.
+    text: The role of the funders or sponsors in the review is described, including an explicit
+      statement that they had no role in its design, conduct, analysis, interpretation or reporting.
+  signal_terms:
+  - funded by
+  - grant
+  - supported by
+  - no specific funding
+  - the funders had no role
+  - sponsor
+  - in-kind support
+  - National Institute for Health Research
+  assessor_notes: 'reported: support named and the funder''s/sponsor''s role described (an explicit
+    "the funders had no role in ..." counts as a description); or an explicit statement that the
+    review received no funding or support, in which case e2 drops out. partial: by far the commonest
+    - funder or grant number named with nothing said about the funder''s role. not_reported: no
+    funding or support statement anywhere. Salary or fellowship support of individual authors
+    listed in the funding section counts as a source for e1. Non-financial support need not be
+    declared separately when none is evident: e1 is met by a complete financial statement, but
+    if the manuscript shows in-kind support (e.g. data supplied by a model developer or company)
+    the role of that sponsor is also needed for e2. A role statement must refer to the funders/sponsors,
+    not merely say "the authors are independent". Competing interests are scored at 25, not here.'
+- id: '25'
+  item_no: 25
+  label: Competing interests of the review authors
+  section: other_information
+  element: conflicts
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: true
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 18b
+  intent: Competing interests are declared for the review authors, covering every author, including
+    an explicit declaration that there are none.
+  required_elements:
+  - id: 25.e1
+    kind: core
+    text: A competing interests declaration is given that covers all review authors, either listing
+      the interests or stating that there are none.
+  signal_terms:
+  - competing interests
+  - conflict of interest
+  - declare no competing interests
+  - ICMJE
+  - disclosure
+  - consultant for
+  - received fees
+  assessor_notes: 'This leaf carries a single required element, so it is BINARY: partial is unreachable
+    and must not be returned. reported: a declaration covering all authors, including "the authors
+    declare no competing interests" and the BMJ-style "All authors have completed the ICMJE uniform
+    disclosure form ... and declare: ..." statement. A pointer to disclosure forms published with
+    the article counts when it is specific to this article. not_reported: no declaration; one
+    covering only some authors; or one where it is unclear whether all authors are covered. Authorship
+    of included primary studies or models by review authors is a relevant interest when declared,
+    but the item does not require it to be addressed separately, so do not withhold reported on
+    that ground.'
+- id: '26'
+  item_no: 26
+  label: Public availability of data collection forms, extracted data, analysis data, code and
+    other materials
+  section: other_information
+  element: data_code_materials
+  role: null
+  paired_with: []
+  applicability: always
+  applicability_rule: null
+  abstract_supportable: false
+  objective_prefilter: true
+  elements_source: tripod_ai_adapted
+  tripod_ai_analogue:
+  - 18e
+  - 18f
+  intent: For each kind of review material - template data collection forms, data extracted from
+    the included studies, data used in the analyses, analytic code, and any other materials -
+    the report says whether it is publicly available and, where it is, gives a specific location.
+  required_elements:
+  - id: 26.e1
+    kind: core
+    text: The public availability of the template data collection (extraction) forms is stated,
+      with a specific resolvable location (supplement, URL, DOI, named repository) if they are
+      available; an explicit statement that they are not publicly available also satisfies this
+      element.
+  - id: 26.e2
+    kind: core
+    text: The public availability of the data extracted from the included studies is stated, with
+      a specific resolvable location if available; an explicit statement that they are not publicly
+      available also satisfies this element.
+  - id: 26.e3
+    kind: core
+    text: The public availability of the data used for all analyses (e.g. the performance estimates
+      and derived values entered into the synthesis) is stated, with a specific resolvable location
+      if available; an explicit statement that they are not publicly available also satisfies
+      this element.
+  - id: 26.e4
+    kind: core
+    text: The public availability of the analytic code is stated, with a specific resolvable location
+      if available; an explicit statement that it is not publicly available, or that no analytic
+      code was used, also satisfies this element.
+  - id: 26.e5
+    kind: conditional
+    trigger: The manuscript describes other materials used in the review beyond the four named
+      types (e.g. screening forms, risk-of-bias or applicability assessment sheets, extraction
+      or coding guidance, certainty-of-evidence profiles).
+    text: The public availability of those other materials is stated, with a specific resolvable
+      location if available, or an explicit statement that they are not publicly available.
+  signal_terms:
+  - data availability
+  - data sharing
+  - extraction form
+  - supplementary table
+  - publicly available
+  - GitHub
+  - osf.io
+  - Zenodo
+  - analysis code
+  - no additional data available
+  assessor_notes: 'Each material type is its own element, because the item asks the author to
+    report WHICH of the five are public, so status is a per-type fact; partial is the expected
+    outcome for most reviews. Scoring an element: (a) the manuscript says the material is public
+    and gives a specific, resolvable location - a supplement, URL, DOI or named repository; the
+    location is scored, never its contents; or (b) it states that the material is not publicly
+    available (with or without a reason). Because the item asks which materials are PUBLIC, an
+    explicit "not publicly available" satisfies route (b); but "available from the authors on
+    (reasonable) request" does NOT - consistent with tripod-ai-mcp 18e/18f and the external_resource_policy,
+    it is a platitude, not a status statement - and neither does a material claimed as public
+    with no resolvable location, or "available" with no indication of where or how, is not met.
+    A statement covers only the types it names or evidently covers: "all data are included in
+    the article and its supplementary files" covers e2 and e3 but not forms (e1) or code (e4);
+    "data and code are on GitHub at <URL>" covers e3 and e4, and e2 only if the extracted data
+    are evidently included. A study characteristics / performance table in the supplement, expressly
+    identified as the extracted data, meets e2. "Data sharing: not applicable as no datasets were
+    generated" is a status statement covering the data elements (e2, e3) only. Code (e4) is core
+    even for narrative-only reviews: an explicit "no analytic code was used" meets it, silence
+    does not. reported: every applicable element met. not_reported: no availability statement
+    for any type.'

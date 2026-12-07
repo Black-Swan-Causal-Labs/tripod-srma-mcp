@@ -1,0 +1,42 @@
+[project]
+name = "tripod-srma-mcp"
+version = "0.1.0"
+description = "MCP server operationalizing the TRIPOD-SRMA reporting guideline (Snell et al., BMJ 2023) as a provenanced scoring engine for systematic reviews and meta-analyses of prediction model studies (preview)"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Black Swan Causal Labs" }]
+readme = "README.md"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = [
+    # FastMCP 4 (standalone) since 0.3.0: it carries the Skills extension
+    # (SEP-2640) that serves the fan-out skill. 4.2 introduced the
+    # fastmcp.skills.provider API used here; the upper bound guards against an
+    # untested major. fastmcp brings mcp 2.x, which no longer has
+    # mcp.server.fastmcp - nothing here imports it any more.
+    "fastmcp>=4.2.6,<5",
+    "pypdf>=5.0",
+    "pdfplumber>=0.11",
+    "pyyaml>=6.0",
+    "anthropic>=0.40",
+    "httpx>=0.27",
+    "python-docx>=1.1",
+]
+
+[project.scripts]
+tripod-srma-mcp = "tripod_srma_mcp.server:main"
+tripod-srma-mcp-corpus = "tripod_srma_mcp.corpus_run:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["tripod_srma_mcp*"]
+
+[tool.setuptools.package-data]
+tripod_srma_mcp = ["specs/*.yaml", "skills/*/SKILL.md"]

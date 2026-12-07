@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.blackswancausallabs/tripod-srma-mcp",
+  "title": "TRIPOD-SRMA Checklist MCP",
+  "description": "Score how completely a systematic review of prediction model studies reports TRIPOD-SRMA.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/Black-Swan-Causal-Labs/tripod-srma-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "tripod-srma-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
