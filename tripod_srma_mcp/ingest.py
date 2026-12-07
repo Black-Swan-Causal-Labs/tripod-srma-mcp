@@ -17,7 +17,7 @@ from typing import Any
 
 from pypdf import PdfReader
 
-INGEST_VERSION = "0.4.0"
+INGEST_VERSION = "0.5.0"
 
 
 def _extractor_stamp(engine: str) -> str:
