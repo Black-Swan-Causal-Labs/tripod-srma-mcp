@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: >-
+  Please cite this software if you use it in your research. When describing
+  the TRIPOD-SRMA reporting guideline, also cite Snell et al. (2023),
+  https://doi.org/10.1136/bmj-2022-073538.
+type: software
+title: "TRIPOD-SRMA Checklist MCP Server (preview)"
+authors:
+  - family-names: "Diaz-Decaro"
+    given-names: "John"
+    affiliation: "Black Swan Causal Labs"
+    orcid: "https://orcid.org/0000-0001-6487-2113"
+version: "0.1.0"
+license: Apache-2.0
+repository-code: "https://github.com/Black-Swan-Causal-Labs/tripod-srma-mcp"
+abstract: >-
+  The TRIPOD-SRMA Checklist MCP Server helps researchers assess reporting
+  completeness in systematic reviews and meta-analyses of prediction model
+  studies. It uses the Model Context Protocol (MCP) to link item-level
+  assessments to evidence in the study report. The assessments address
+  reporting completeness only. This preview provides a first pass for human
+  review.
+keywords:
+  - "TRIPOD-SRMA"
+  - systematic reviews and meta-analyses
+  - reporting completeness
+  - reporting guidelines
+  - Model Context Protocol
