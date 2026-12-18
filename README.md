@@ -2,6 +2,8 @@
 
 <!-- mcp-name: com.blackswancausallabs/tripod-srma-mcp -->
 
+[![DOI: 10.5281/zenodo.25368449](https://zenodo.org/badge/DOI/10.5281/zenodo.25368449.svg)](https://doi.org/10.5281/zenodo.25368449)
+
 An MCP server that operationalizes the **TRIPOD-SRMA** reporting guideline
 (Snell et al., *BMJ* 2023;381:e073538) as a provenanced instrument for measuring
 how completely a **systematic review or meta-analysis of prediction model
